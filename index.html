@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Người Thương</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sakura-container"></div>
+
+    <div id="passcode-screen" class="container">
+        <div class="user-avatar">
+            <img src="camuoi.jpg" alt="Avatar">
+        </div>
+        <div id="heart-status" class="heart-icon">❤️</div>
+        <div class="dots-container">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="keypad">
+            <button onclick="pressKey('1')">1</button><button onclick="pressKey('2')">2</button><button onclick="pressKey('3')">3</button>
+            <button onclick="pressKey('4')">4</button><button onclick="pressKey('5')">5</button><button onclick="pressKey('6')">6</button>
+            <button onclick="pressKey('7')">7</button><button onclick="pressKey('8')">8</button><button onclick="pressKey('9')">9</button>
+            <button class="empty"></button><button onclick="pressKey('0')">0</button><button onclick="backspace()" class="btn-clear">⌫</button>
+        </div>
+    </div>
+
+    <div id="main-menu" class="container hidden">
+        <div class="menu-list">
+            <h2 class="menu-title">Gửi Nàng</h2>
+            <button class="menu-item" onclick="toggleMusic()">🎵 Nghe Nhạc </button>
+            <button class="menu-item" onclick="openLetter()">💌 Đọc Thư </button>
+            <button class="menu-item" onclick="showGift()">🎁 Nhận Quà </button>
+            <button class="btn-close-text" style="margin-top:20px" onclick="goBack()">❮ Quay lại</button>
+        </div>
+    </div>
+
+    <div id="music-modal" class="music-overlay hidden">
+        <div class="music-card">
+            <button class="close-music" onclick="closeMusic()">×</button>
+            <div class="player-header-text">🎵 Thay lời yêu thương</div>
+            <div class="main-cover">
+                <img id="player-img" src="tho1.jpg" alt="Cover">
+            </div>
+            <div class="song-detail">
+                <h2 id="player-title">Lửa Gần Rơm</h2>
+                <p id="player-artist">Quân A.P</p>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="current-time">0:00</span>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <span class="time" id="duration-time">0:00</span>
+            </div>
+            <div class="player-controls">
+                <button class="nav-btn" onclick="prevSong()">⏮</button>
+                <button class="main-play-btn" id="play-btn" onclick="togglePlayMusic()">▶</button>
+                <button class="nav-btn" onclick="nextSong()">⏭</button>
+            </div>
+            <div class="playlist">
+                <div class="playlist-item" onclick="changeSong('Lửa Gần Rơm.mp3', 'Lửa Gần Rơm', 'Quân A.P', 'tho1.jpg')">
+                    <img src="tho1.jpg"><span>Lửa Gần Rơm</span>
+                </div>
+                <div class="playlist-item" onclick="changeSong('Track 06 x Nơi Này Có Anh.mp3', 'Track 06 x Nơi Này Có Anh', 'DJ', 'tho2.jpg')">
+                    <img src="tho2.jpg"><span>Track 06 x Nơi Này Có Anh</span>
+                </div>
+                <div class="playlist-item" onclick="changeSong('Từng Ngày Yêu Em.mp3', 'Từng Ngày Yêu Em', 'buitruonglinh', 'tho3.jpg')">
+                    <img src="tho3.jpg"><span>Từng Ngày Yêu Em</span>
+                </div>
+                <div class="playlist-item" onclick="changeSong('Từ Ngày Hôm Nay.mp3', 'Từ Ngày Hôm Nay', 'Atus', 'tho4.jpg')">
+                    <img src="tho4.jpg"><span>Từ Ngày Hôm Nay</span>
+                </div>
+                <div class="playlist-item" onclick="changeSong('In Love.mp3', 'In Love', 'Low G', 'Low G', 'tho5.jpg')">
+                    <img src="tho5.jpg"><span>In Love</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="letter-modal" class="music-overlay hidden">
+        <div class="letter-box">
+            <div class="envelope-wrapper" onclick="openEnvelope()">
+                <div class="envelope-top"></div>
+                <div class="envelope-body"></div>
+                <div class="letter">
+                    <div class="letter-border">
+                        <h3 class="letter-header"> My Love</h3>
+                        <div id="typing-text"></div>
+                    </div>
+                </div>
+                <div class="heart-seal"></div>
+            </div>
+            <div class="letter-footer">
+                <p id="guide-text" style="color:#d4af37; margin-top:20px;">✨ Chạm để mở lời yêu thương ✨</p>
+                <button class="btn-close-new" onclick="closeLetter()">CLOSE ×</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift-overlay" class="gift-overlay hidden">
+        <canvas id="heartCanvas"></canvas>
+        <button class="btn-exit-gift" onclick="closeGift()">×</button>
+    </div>
+
+    <audio id="myAudio"></audio> 
+    <script src="script.js"></script>
+</body>
+</html>
